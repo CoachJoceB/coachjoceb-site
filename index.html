@@ -294,17 +294,11 @@ section[id] { scroll-margin-top: 88px; }
     <div style="border: 2px solid var(--orange); border-radius: 12px; padding: 32px 28px; background: var(--bg2);">
       <h2 class="section-title" style="margin-bottom: 8px;">This Week's Schedule</h2>
       <p class="section-sub" style="margin-bottom: 24px;">Our schedule changes week to week during the season. Check here each week for the current days and times.</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-        <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center;">
-          <h3 style="font-size: 18px; margin-bottom: 8px;">Monday, Nov 16</h3>
-          <p style="color: var(--muted); font-size: 15px;">Fundamentals<br><strong style="color: var(--text);">4:00 PM - 4:45 PM</strong><br>Intermediate/Advanced Group Training<br><strong style="color: var(--text);">5:30 PM - 6:30 PM</strong><br>Intermediate/Advanced Shooting Training<br><strong style="color: var(--text);">6:30 PM - 7:30 PM</strong></p>
-        </div>
-        <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center;">
-          <h3 style="font-size: 18px; margin-bottom: 8px;">Thursday, Nov 19</h3>
-          <p style="color: var(--muted); font-size: 15px;">Fundamentals<br><strong style="color: var(--text);">4:00 PM - 4:45 PM</strong><br>Intermediate/Advanced Group Training<br><strong style="color: var(--text);">5:30 PM - 6:30 PM</strong><br>Intermediate/Advanced Shooting Training<br><strong style="color: var(--text);">6:30 PM - 7:30 PM</strong></p>
-        </div>
+      <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 32px 24px; text-align: center;">
+        <p style="font-size: 20px; margin-bottom: 12px;"><strong>No training this week</strong></p>
+        <p style="color: var(--muted); font-size: 16px;">It's the first week of games and the season is opening. Wishing all our athletes a great season opening! 🙌🏾🏀</p>
+        <p style="color: var(--muted); font-size: 15px; margin-top: 12px;">Training returns next week. Check back here for the new schedule.</p>
       </div>
-      <p style="text-align: center; margin-top: 16px; font-size: 15px;"><strong>No training Friday, Nov 20</strong> — Homecoming game night.</p>
       <p style="text-align: center; margin-top: 24px; font-size: 14px; color: var(--muted);">All sessions at 3920 W Navy Blvd, Pensacola, FL 32507. A new schedule is posted every week.</p>
     </div>
   </div>
@@ -338,12 +332,7 @@ section[id] { scroll-margin-top: 88px; }
       <div style="margin-bottom: 24px;">
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which session? *</label>
         <select name="session" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
-            <option value="Fundamentals - Monday, November 16, 4:00 PM to 4:45 PM [2026-11-16 16:00-16:45]">Monday, Nov 16 - Fundamentals, 4:00 PM - 4:45 PM</option>
-            <option value="Intermediate/Advanced Group Training - Monday, November 16, 5:30 PM to 6:30 PM [2026-11-16 17:30-18:30]">Monday, Nov 16 - Intermediate/Advanced Group Training, 5:30 PM - 6:30 PM</option>
-            <option value="Intermediate/Advanced Shooting Training - Monday, November 16, 6:30 PM to 7:30 PM [2026-11-16 18:30-19:30]">Monday, Nov 16 - Intermediate/Advanced Shooting Training, 6:30 PM - 7:30 PM</option>
-            <option value="Fundamentals - Thursday, November 19, 4:00 PM to 4:45 PM [2026-11-19 16:00-16:45]">Thursday, Nov 19 - Fundamentals, 4:00 PM - 4:45 PM</option>
-            <option value="Intermediate/Advanced Group Training - Thursday, November 19, 5:30 PM to 6:30 PM [2026-11-19 17:30-18:30]">Thursday, Nov 19 - Intermediate/Advanced Group Training, 5:30 PM - 6:30 PM</option>
-            <option value="Intermediate/Advanced Shooting Training - Thursday, November 19, 6:30 PM to 7:30 PM [2026-11-19 18:30-19:30]">Thursday, Nov 19 - Intermediate/Advanced Shooting Training, 6:30 PM - 7:30 PM</option>
+            <option value="" disabled selected>No sessions this week — check back next week</option>
         </select>
       </div>
       <button type="submit" class="btn btn-primary" id="freeSubmitBtn" style="width: 100%; font-size: 17px; padding: 16px;">Claim My Free Session</button>
@@ -506,12 +495,7 @@ document.getElementById('freeSessionForm').addEventListener('submit', async func
         <div style="margin-bottom: 18px;">
           <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which Session? *</label>
           <select name="session" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
-            <option value="Fundamentals - Monday, November 16, 4:00 PM to 4:45 PM [2026-11-16 16:00-16:45]">Monday, Nov 16 - Fundamentals, 4:00 PM - 4:45 PM</option>
-            <option value="Intermediate/Advanced Group Training - Monday, November 16, 5:30 PM to 6:30 PM [2026-11-16 17:30-18:30]">Monday, Nov 16 - Intermediate/Advanced Group Training, 5:30 PM - 6:30 PM</option>
-            <option value="Intermediate/Advanced Shooting Training - Monday, November 16, 6:30 PM to 7:30 PM [2026-11-16 18:30-19:30]">Monday, Nov 16 - Intermediate/Advanced Shooting Training, 6:30 PM - 7:30 PM</option>
-            <option value="Fundamentals - Thursday, November 19, 4:00 PM to 4:45 PM [2026-11-19 16:00-16:45]">Thursday, Nov 19 - Fundamentals, 4:00 PM - 4:45 PM</option>
-            <option value="Intermediate/Advanced Group Training - Thursday, November 19, 5:30 PM to 6:30 PM [2026-11-19 17:30-18:30]">Thursday, Nov 19 - Intermediate/Advanced Group Training, 5:30 PM - 6:30 PM</option>
-            <option value="Intermediate/Advanced Shooting Training - Thursday, November 19, 6:30 PM to 7:30 PM [2026-11-19 18:30-19:30]">Thursday, Nov 19 - Intermediate/Advanced Shooting Training, 6:30 PM - 7:30 PM</option>
+            <option value="" disabled selected>No sessions this week — check back next week</option>
           </select>
         </div>
         <div style="margin-bottom: 18px;">
