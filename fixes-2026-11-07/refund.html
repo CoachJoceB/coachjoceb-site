@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refund Policy | Legacy Lab Academy, Inc. Basketball Training Pensacola FL</title>
+<meta name="description" content="Refund policy for Legacy Lab Academy, Inc. basketball training in Pensacola, FL. All sales final. Sessions can be rescheduled subject to availability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #0d0d0f; --bg2: #161619; --text: #f2f2f2; --muted: #a8a8ad; --orange: #ff6b1a; --border: #2a2a2e; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+h1, h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.container { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+h1 { font-size: 36px; margin-bottom: 8px; }
+.updated { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+h2 { font-size: 22px; margin: 32px 0 12px; color: var(--orange); }
+p, li { color: var(--muted); margin-bottom: 12px; font-size: 15px; }
+ul { padding-left: 24px; }
+a { color: var(--orange); }
+.back { display: inline-block; margin-top: 40px; color: var(--text); text-decoration: none; border: 1px solid var(--border); padding: 10px 24px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Refund Policy</h1>
+<p class="updated">Last updated: December 4, 2026</p>
+
+<h2>No Refunds</h2>
+<p>All sales are final. We do not issue refunds for trial weeks, weekly plans, monthly memberships, or private sessions, including for missed sessions, late cancellations, or no-shows.</p>
+
+<h2>Rescheduling</h2>
+<ul>
+<li>If you cannot make a session, you may reschedule to another available session.</li>
+<li>To reschedule, contact us at least 24 hours before your session using the phone number on our main page.</li>
+<li>Rescheduled sessions are subject to availability. We will work with you to find the next open spot.</li>
+</ul>
+
+<h2>If We Cancel</h2>
+<p>If we cancel a session (weather, facility issue, or schedule change), you will be moved to the next available session at no extra charge.</p>
+
+<h2>Availability</h2>
+<p>Session times and availability are subject to change. We post the current schedule on our website and will notify booked athletes of any changes by email.</p>
+
+<h2>Plan Cancellation</h2>
+<p>You may cancel a weekly, monthly, or private monthly plan at any time through the Stripe customer portal or by contacting us. Cancellation stops future charges and takes effect at the end of your current billing period. We do not prorate or refund partial periods.</p>
+
+<h2>Questions</h2>
+<p>Contact us at the phone number on our main page and we will sort it out.</p>
+
+<a href="index.html" class="back">Back to Home</a>
+</div>
+
+<style>
+.nav-fab { position: fixed; right: 18px; bottom: 18px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.back-fab { position: fixed; left: 18px; bottom: 18px; z-index: 9999; }
+.nav-fab button, .back-fab button { font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 600; color: #fff; background: #1c1c21; border: 1px solid #ff6b1a; border-radius: 999px; padding: 11px 18px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.nav-fab button:hover, .back-fab button:hover { background: #ff6b1a; color: #141414; }
+#toTopBtn { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+#toTopBtn.show { opacity: 1; pointer-events: auto; }
+#backBtn { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+#backBtn.show { opacity: 1; pointer-events: auto; }
+</style>
+<div class="nav-fab">
+  <button type="button" id="toTopBtn" aria-label="Back to top">&#8593; Top</button>
+</div>
+<div class="back-fab">
+  <button type="button" id="backBtn" aria-label="Go back">&#8592; Back</button>
+</div>
+<script>
+(function() {
+  var topBtn = document.getElementById('toTopBtn');
+  function onScroll() {
+    if (window.scrollY > 400) { topBtn.classList.add('show'); } else { topBtn.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  topBtn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = document.getElementById('backBtn');
+  function showBack() { backBtn.classList.add('show'); }
+  try {
+    if (window.sessionStorage.getItem('cjLinkClicked') === '1') { showBack(); }
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) {
+        window.sessionStorage.setItem('cjLinkClicked', '1');
+        showBack();
+      }
+    });
+  } catch (err) {}
+  backBtn.addEventListener('click', function() {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'https://coachjoceb.com/'; }
+  });
+})();
+</script>
+</body>
+</html>
