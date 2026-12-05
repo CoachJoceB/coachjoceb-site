@@ -230,7 +230,7 @@ footer p { color: var(--muted); font-size: 13px; }
 
 section[id] { scroll-margin-top: 88px; }
 </style>
-<!-- build 2026-12-05-dec11-13-schedule -->
+<!-- build 2026-12-05-training-session-picker -->
 </head>
 <body>
 
@@ -409,7 +409,7 @@ section[id] { scroll-margin-top: 88px; }
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Athlete Grade</label>
         <input type="text" name="grade" placeholder="e.g. 7th grade" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
       </div>
-      <div style="margin-bottom: 24px;">
+      <div style="margin-bottom: 18px;">
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which plan? *</label>
         <select name="plan" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
             <option value="trial-week-35" selected>First Week Trial - $35</option>
@@ -419,6 +419,19 @@ section[id] { scroll-margin-top: 88px; }
             <option value="private-monthly-4-240">Private Monthly - $240/month for 4 sessions</option>
             <option value="private-monthly-8-480">Private Monthly - $480/month for 8 sessions</option>
         </select>
+      </div>
+      <div style="margin-bottom: 24px;">
+        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which session? *</label>
+        <select name="session" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
+            <option value="" disabled selected>Choose a session</option>
+            <option value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
+            <option value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
+            <option value="Private Training - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Private Training - Saturday, December 12, 8:30 AM to 9:30 AM</option>
+            <option value="Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM [2026-12-12 09:30-10:30]">Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM</option>
+            <option value="Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM [2026-12-13 13:00-13:45]">Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM</option>
+            <option value="Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM [2026-12-13 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM</option>
+        </select>
+        <p style="margin-top: 8px; font-size: 13px; color: var(--muted);">Pick the first session your athlete will attend.</p>
       </div>
       <button type="submit" class="btn btn-primary" id="trainingSubmitBtn" style="width: 100%; font-size: 17px; padding: 16px;">Continue to Payment</button>
       <p id="trainingFormMsg" style="margin-top: 14px; font-size: 14px; text-align: center; display: none;"></p>
@@ -447,6 +460,7 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
     athleteName: fd.get('athleteName'),
     grade: fd.get('grade') || '',
     plan: fd.get('plan'),
+    session: fd.get('session'),
     formType: 'training-signup',
     submittedAt: new Date().toISOString()
   };
