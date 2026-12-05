@@ -449,16 +449,22 @@ function updateSessionOptions() {
   if (!planSelect || !sessionSelect) return;
   var kind = privatePlans.indexOf(planSelect.value) !== -1 ? 'private' : 'group';
   var selected = sessionSelect.options[sessionSelect.selectedIndex];
+  var privateOpt = null;
   for (var i = 0; i < sessionSelect.options.length; i++) {
     var opt = sessionSelect.options[i];
     if (!opt.getAttribute('data-kind')) continue;
+    if (opt.getAttribute('data-kind') === 'private') { privateOpt = opt; }
     opt.hidden = opt.getAttribute('data-kind') !== kind;
   }
   if (selected && selected.hidden) { sessionSelect.value = ''; }
   if (hint) {
-    hint.textContent = kind === 'private'
-      ? 'Private sessions are scheduled around the weekly training calendar. This week: Saturday, December 12, 8:30 AM to 9:30 AM.'
-      : 'Pick the first session your athlete will attend.';
+    if (kind === 'private' && privateOpt && privateOpt.disabled) {
+      hint.textContent = 'Private Training on Saturday, December 12 is fully booked.';
+    } else if (kind === 'private') {
+      hint.textContent = 'Private sessions are scheduled around the weekly training calendar. This week: Saturday, December 12, 8:30 AM to 9:30 AM.';
+    } else {
+      hint.textContent = 'Pick the first session your athlete will attend.';
+    }
   }
 }
 document.addEventListener('click', function(e) {
