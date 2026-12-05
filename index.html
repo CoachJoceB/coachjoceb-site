@@ -261,9 +261,10 @@ section[id] { scroll-margin-top: 88px; }
     <h1>Train Hard. <span class="accent">Play Smart.</span><br>Become Unstoppable.</h1>
     <p class="sub">Group basketball training for developing middle school and high school athletes with Coach J. Real reps, real coaching, real results.</p>
     <div class="hero-cta">
-      <a href="#get-started" class="btn btn-primary">Start $35 Trial Week</a>
+      <a href="#get-started" class="btn btn-primary">Start Half-Off Trial</a>
       <a href="#pricing" class="btn btn-secondary">See Pricing</a>
     </div>
+    <p style="margin-top: 18px; font-size: 16px; color: var(--muted);">First week trial half off: group sessions $35 or a private session $47.50.</p>
 
   </div>
 </div>
@@ -374,10 +375,12 @@ section[id] { scroll-margin-top: 88px; }
         <ul>
           <li>Private monthly: $240/month for 4 sessions</li>
           <li>Private monthly: $480/month for 8 sessions</li>
+          <li>First private session trial: $47.50 (half off, one per athlete)</li>
           <li>Scheduled around the weekly training calendar</li>
           <li>Waiver required before the first session</li>
         </ul>
-        <a href="#get-started" data-plan="private-session-95" class="btn btn-secondary" style="margin-left:0;">Start Private Training</a>
+        <a href="#get-started" data-plan="private-trial-4750" class="btn btn-secondary" style="margin-left:0;">Try One Private Session - $47.50</a>
+        <a href="#get-started" data-plan="private-session-95" class="btn btn-secondary" style="margin-left:0; margin-top: 8px;">Start Private Training</a>
       </div>
 
     </div>
@@ -386,8 +389,8 @@ section[id] { scroll-margin-top: 88px; }
 
 <section id="get-started" style="padding: 48px 0; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
   <div class="container" style="max-width: 640px;">
-    <h2 class="section-title" style="text-align: center;">Start With a $35 Trial Week</h2>
-    <p class="section-sub" style="margin-bottom: 32px; text-align: center;">New athletes get their first week half off. Unlimited scheduled group and shooting sessions for that week. Complete the form, then you will go straight to secure payment. After payment, you will be sent to the waiver.</p>
+    <h2 class="section-title" style="text-align: center;">Start With a Half-Off Trial</h2>
+    <p class="section-sub" style="margin-bottom: 32px; text-align: center;">New athletes get their first week half off: group sessions $35 for the week, or one private session for $47.50. Complete the form, then you will go straight to secure payment. After payment, you will be sent to the waiver.</p>
     <form id="trainingSignupForm" method="post" action="https://formsubmit.co/admin@legacylabinc.org" style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 32px 28px; text-align: left;">
       <div style="margin-bottom: 18px;">
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Parent / Guardian Name *</label>
@@ -415,6 +418,7 @@ section[id] { scroll-margin-top: 88px; }
             <option value="trial-week-35" selected>First Week Trial - $35</option>
             <option value="weekly-unlimited-70">Weekly Unlimited - $70/week</option>
             <option value="monthly-unlimited-240">Monthly Unlimited - $240/month</option>
+            <option value="private-trial-4750">Private Trial Session - $47.50 (one-time)</option>
             <option value="private-session-95">Private 1-on-1 Session - $95/session</option>
             <option value="private-monthly-4-240">Private Monthly - $240/month for 4 sessions</option>
             <option value="private-monthly-8-480">Private Monthly - $480/month for 8 sessions</option>
@@ -436,12 +440,12 @@ section[id] { scroll-margin-top: 88px; }
       <button type="submit" class="btn btn-primary" id="trainingSubmitBtn" style="width: 100%; font-size: 17px; padding: 16px;">Continue to Payment</button>
       <p id="trainingFormMsg" style="margin-top: 14px; font-size: 14px; text-align: center; display: none;"></p>
     </form>
-    <p style="margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center;">One trial week per athlete. You will complete payment right after this form, then finish the waiver.</p>
+    <p style="margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center;">One trial week per athlete. One private trial session per athlete. You will complete payment right after this form, then finish the waiver.</p>
   </div>
 </section>
 <script>
 var groupPlans = ['trial-week-35', 'weekly-unlimited-70', 'monthly-unlimited-240'];
-var privatePlans = ['private-session-95', 'private-monthly-4-240', 'private-monthly-8-480'];
+var privatePlans = ['private-trial-4750', 'private-session-95', 'private-monthly-4-240', 'private-monthly-8-480'];
 function updateSessionOptions() {
   var planSelect = document.querySelector('#trainingSignupForm select[name="plan"]');
   var sessionSelect = document.querySelector('#trainingSignupForm select[name="session"]');
@@ -526,6 +530,7 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
   }
   var paymentLinks = {
     'trial-week-35': 'https://buy.stripe.com/14A4gzaqdf9l3F86BI3sI0b',
+    'private-trial-4750': 'https://buy.stripe.com/8x214nfKx8KX2B40dk3sI0g',
     'weekly-unlimited-70': 'https://buy.stripe.com/bJe8wP8i54uH8Zs9NU3sI0c',
     'monthly-unlimited-240': 'https://buy.stripe.com/fZu4gzeGt4uH8Zsd063sI01',
     'private-session-95': 'https://buy.stripe.com/14A8wP8i5f9l5Ng5xE3sI0d',
