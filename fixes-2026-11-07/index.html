@@ -325,6 +325,11 @@ section[id] { scroll-margin-top: 88px; }
       <p class="section-sub" style="margin-bottom: 24px;">Our schedule changes week to week during the season. Check here each week for the current days and times.</p>
       <div class="day-grid">
         <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px;">
+          <p style="font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; font-size: 18px; margin-bottom: 12px; color: var(--orange);">Sunday, December 6</p>
+          <p style="font-size: 16px; margin-bottom: 8px;"><strong>Fundamentals</strong><br>1:00 PM to 1:45 PM</p>
+          <p style="font-size: 16px;"><strong>Intermediate/Advanced Group</strong><br>2:00 PM to 3:00 PM</p>
+        </div>
+        <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px;">
           <p style="font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; font-size: 18px; margin-bottom: 12px; color: var(--orange);">Friday, December 11</p>
           <p style="font-size: 16px; margin-bottom: 8px;"><strong>Fundamentals</strong><br>4:00 PM to 4:45 PM</p>
           <p style="font-size: 16px; margin-bottom: 8px;"><strong>Intermediate/Advanced Group</strong><br>4:45 PM to 6:00 PM</p>
@@ -456,6 +461,8 @@ section[id] { scroll-margin-top: 88px; }
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which session? *</label>
         <select name="session" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
             <option value="" disabled selected>Choose a session</option>
+            <option data-kind="group" value="Fundamentals - Sunday, December 6, 1:00 PM to 1:45 PM [2026-12-06 13:00-13:45]">Fundamentals - Sunday, December 6, 1:00 PM to 1:45 PM</option>
+            <option data-kind="group" value="Intermediate/Advanced Group - Sunday, December 6, 2:00 PM to 3:00 PM [2026-12-06 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 6, 2:00 PM to 3:00 PM</option>
             <option data-kind="group" value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
             <option data-kind="group" value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
             <option data-kind="private" value="Private Training - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Private Training - Saturday, December 12, 8:30 AM to 9:30 AM</option>
@@ -634,6 +641,8 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
           <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which Session? *</label>
           <select name="session" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
             <option value="" disabled selected>Choose a session</option>
+            <option value="Fundamentals - Sunday, December 6, 1:00 PM to 1:45 PM [2026-12-06 13:00-13:45]">Fundamentals - Sunday, December 6, 1:00 PM to 1:45 PM</option>
+            <option value="Intermediate/Advanced Group - Sunday, December 6, 2:00 PM to 3:00 PM [2026-12-06 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 6, 2:00 PM to 3:00 PM</option>
             <option value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
             <option value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
             <option value="Private Training - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Private Training - Saturday, December 12, 8:30 AM to 9:30 AM</option>
