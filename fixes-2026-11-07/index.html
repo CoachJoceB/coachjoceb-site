@@ -230,7 +230,7 @@ footer p { color: var(--muted); font-size: 13px; }
 
 section[id] { scroll-margin-top: 88px; }
 </style>
-<!-- build 2026-12-01-no-training-week -->
+<!-- build 2026-12-05-dec11-13-schedule -->
 </head>
 <body>
 
@@ -294,10 +294,23 @@ section[id] { scroll-margin-top: 88px; }
     <div style="border: 2px solid var(--orange); border-radius: 12px; padding: 32px 28px; background: var(--bg2);">
       <h2 class="section-title" style="margin-bottom: 8px;">This Week's Schedule</h2>
       <p class="section-sub" style="margin-bottom: 24px;">Our schedule changes week to week during the season. Check here each week for the current days and times.</p>
-      <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 32px 24px; text-align: center;">
-        <p style="font-size: 20px; margin-bottom: 12px;"><strong>No girls training this week</strong></p>
-        <p style="color: var(--muted); font-size: 16px;">There are no girls training sessions for the week of November 30 to December 5.</p>
-        <p style="color: var(--muted); font-size: 15px; margin-top: 12px;">Check back here for the next schedule.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+        <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px;">
+          <p style="font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; font-size: 18px; margin-bottom: 12px; color: var(--orange);">Friday, December 11</p>
+          <p style="font-size: 16px; margin-bottom: 8px;"><strong>Fundamentals</strong><br>4:00 PM to 4:45 PM</p>
+          <p style="font-size: 16px; margin-bottom: 8px;"><strong>Intermediate/Advanced Group</strong><br>4:45 PM to 6:00 PM</p>
+          <p style="color: var(--muted); font-size: 15px;">No Shooting session this week.</p>
+        </div>
+        <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px;">
+          <p style="font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; font-size: 18px; margin-bottom: 12px; color: var(--orange);">Saturday, December 12</p>
+          <p style="font-size: 16px; margin-bottom: 8px;"><strong>Private Training</strong><br>8:30 AM to 9:30 AM</p>
+          <p style="font-size: 16px;"><strong>Intermediate/Advanced Group</strong><br>9:30 AM to 10:30 AM</p>
+        </div>
+        <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px;">
+          <p style="font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; font-size: 18px; margin-bottom: 12px; color: var(--orange);">Sunday, December 13</p>
+          <p style="font-size: 16px; margin-bottom: 8px;"><strong>Fundamentals</strong><br>1:00 PM to 1:45 PM</p>
+          <p style="font-size: 16px;"><strong>Intermediate/Advanced Group</strong><br>2:00 PM to 3:00 PM</p>
+        </div>
       </div>
       <p style="text-align: center; margin-top: 24px; font-size: 14px; color: var(--muted);">All sessions at 3920 W Navy Blvd, Pensacola, FL 32507. A new schedule is posted every week.</p>
     </div>
@@ -530,7 +543,13 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
         <div style="margin-bottom: 18px;">
           <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which Session? *</label>
           <select name="session" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
-            <option value="" disabled selected>No sessions this week. Check back next week</option>
+            <option value="" disabled selected>Choose a session</option>
+            <option value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
+            <option value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
+            <option value="Private Training - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Private Training - Saturday, December 12, 8:30 AM to 9:30 AM</option>
+            <option value="Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM [2026-12-12 09:30-10:30]">Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM</option>
+            <option value="Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM [2026-12-13 13:00-13:45]">Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM</option>
+            <option value="Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM [2026-12-13 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM</option>
           </select>
         </div>
         <div style="margin-bottom: 18px;">
