@@ -307,7 +307,7 @@ section[id] { scroll-margin-top: 88px; }
 <section id="get-started" style="padding: 48px 0; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
   <div class="container" style="max-width: 640px;">
     <h2 class="section-title" style="text-align: center;">Start With a $35 Trial Week</h2>
-    <p class="section-sub" style="margin-bottom: 32px; text-align: center;">New athletes get their first week half off. Unlimited scheduled group and shooting sessions for that week. Complete the form and waiver, then we will confirm your trial week and send the secure payment link before the first session.</p>
+    <p class="section-sub" style="margin-bottom: 32px; text-align: center;">New athletes get their first week half off. Unlimited scheduled group and shooting sessions for that week. Complete the form, then you will go straight to secure payment. After payment, you will be sent to the waiver.</p>
     <form id="trainingSignupForm" method="post" action="https://formsubmit.co/admin@legacylabinc.org" style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 32px 28px; text-align: left;">
       <div style="margin-bottom: 18px;">
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Parent / Guardian Name *</label>
@@ -340,13 +340,19 @@ section[id] { scroll-margin-top: 88px; }
             <option value="private-monthly-8-480">Private Monthly - $480/month for 8 sessions</option>
         </select>
       </div>
-      <button type="submit" class="btn btn-primary" id="trainingSubmitBtn" style="width: 100%; font-size: 17px; padding: 16px;">Start Training</button>
+      <button type="submit" class="btn btn-primary" id="trainingSubmitBtn" style="width: 100%; font-size: 17px; padding: 16px;">Continue to Payment</button>
       <p id="trainingFormMsg" style="margin-top: 14px; font-size: 14px; text-align: center; display: none;"></p>
     </form>
-    <p style="margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center;">One trial week per athlete. Payment is confirmed before the first session.</p>
+    <p style="margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center;">One trial week per athlete. You will complete payment right after this form, then finish the waiver.</p>
   </div>
 </section>
 <script>
+document.querySelectorAll('[data-plan]').forEach(function(link) {
+  link.addEventListener('click', function() {
+    var planSelect = document.querySelector('#trainingSignupForm select[name="plan"]');
+    if (planSelect) planSelect.value = link.getAttribute('data-plan');
+  });
+});
 document.getElementById('trainingSignupForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   var btn = document.getElementById('trainingSubmitBtn');
@@ -375,13 +381,31 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
     if (!res.ok) throw new Error('send failed');
   } catch (err) {
     btn.disabled = false;
-    btn.textContent = 'Start Training';
+    btn.textContent = 'Continue to Payment';
     msg.style.display = 'block';
     msg.style.color = '#e5484d';
     msg.textContent = 'Something went wrong. Please try again, or contact Coach J at admin@legacylabinc.org and we will get you booked.';
     return;
   }
-  window.location.href = '/waiver/?email=' + encodeURIComponent(data.email) + '&name=' + encodeURIComponent(data.athleteName);
+  var paymentLinks = {
+    'trial-week-35': 'https://buy.stripe.com/14A4gzaqdf9l3F86BI3sI0b',
+    'weekly-unlimited-70': 'https://buy.stripe.com/bJe8wP8i54uH8Zs9NU3sI0c',
+    'monthly-unlimited-240': 'https://buy.stripe.com/fZu4gzeGt4uH8Zsd063sI01',
+    'private-session-95': 'https://buy.stripe.com/14A8wP8i5f9l5Ng5xE3sI0d',
+    'private-monthly-4-240': 'https://buy.stripe.com/eVq6oH41PbX91x01ho3sI0e',
+    'private-monthly-8-480': 'https://buy.stripe.com/7sY28rbuhbX9cbE9NU3sI0f'
+  };
+  var paymentUrl = paymentLinks[data.plan];
+  if (!paymentUrl) {
+    btn.disabled = false;
+    btn.textContent = 'Continue to Payment';
+    msg.style.display = 'block';
+    msg.style.color = '#e5484d';
+    msg.textContent = 'Your form was received, but the payment page could not be opened. Please contact Coach J at admin@legacylabinc.org.';
+    return;
+  }
+  btn.textContent = 'Taking you to payment...';
+  window.location.href = paymentUrl;
 });
 </script>
 
@@ -404,7 +428,7 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
           <li>One trial week per athlete</li>
           <li>Waiver required before the first session</li>
         </ul>
-        <a href="#get-started" class="btn btn-secondary" style="margin-left:0;">Start Trial Week</a>
+        <a href="#get-started" data-plan="trial-week-35" class="btn btn-secondary" style="margin-left:0;">Start Trial Week</a>
       </div>
       <div class="price-card">
         <div class="plan">Weekly Unlimited</div>
@@ -416,7 +440,7 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
           <li>Week to week flexibility</li>
           <li>Step Up for Students accepted</li>
         </ul>
-        <a href="#get-started" class="btn btn-secondary" style="margin-left:0;">Start Weekly</a>
+        <a href="#get-started" data-plan="weekly-unlimited-70" class="btn btn-secondary" style="margin-left:0;">Start Weekly</a>
       </div>
       <div class="price-card featured">
         <div class="plan">Monthly Membership</div>
@@ -430,7 +454,7 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
           <li>Step Up for Students accepted</li>
           <li>Cancel anytime</li>
         </ul>
-        <a href="https://buy.stripe.com/fZu4gzeGt4uH8Zsd063sI01" class="btn btn-primary">Join Monthly</a>
+        <a href="#get-started" data-plan="monthly-unlimited-240" class="btn btn-primary">Join Monthly</a>
         <p style="font-size: 13px; color: var(--muted); margin-top: 12px;">Already subscribed through either program? Do not purchase again. Your $240 package already includes both basketball training and BecomingHER.</p>
       </div>
       <div class="price-card">
@@ -443,7 +467,7 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
           <li>Scheduled around the weekly training calendar</li>
           <li>Waiver required before the first session</li>
         </ul>
-        <a href="#get-started" class="btn btn-secondary" style="margin-left:0;">Start Private Training</a>
+        <a href="#get-started" data-plan="private-session-95" class="btn btn-secondary" style="margin-left:0;">Start Private Training</a>
       </div>
 
     </div>
