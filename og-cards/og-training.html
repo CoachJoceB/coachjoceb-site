@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Oswald'; src: url('fonts/Oswald.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; src: url('fonts/Inter.ttf') format('truetype'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #D9A21B; --red: #C8102E; --bg: #000000; --bg2: #141414;
+    --text: #FFFFFF; --muted: #C9C9C9; --border: #2E2E2E;
+  }
+  body {
+    width: 1200px; height: 630px; background: var(--bg); color: var(--text);
+    font-family: 'Inter', sans-serif; overflow: hidden; position: relative;
+  }
+  body::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(217,162,27,.16), transparent 65%);
+  }
+  .frame {
+    position: absolute; inset: 14px; border: 3px solid var(--gold); border-radius: 26px;
+    display: flex; flex-direction: column; align-items: center; padding: 34px 60px 30px;
+  }
+  .tagline {
+    font-family: 'Oswald', sans-serif; font-size: 25px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+  }
+  .tagline .p { color: var(--red); } .tagline .i { color: var(--gold); }
+  .logo { height: 112px; width: auto; margin-top: 10px; }
+  h1 {
+    font-family: 'Oswald', sans-serif; font-size: 92px; font-weight: 700;
+    text-transform: uppercase; line-height: 1.04; margin-top: 16px; text-align: center;
+  }
+  h1 .gold { color: var(--gold); }
+  .pill {
+    margin-top: 20px; background: var(--red); color: #fff; font-family: 'Oswald', sans-serif;
+    font-size: 29px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    padding: 11px 36px; border-radius: 999px;
+  }
+  .sub { margin-top: 20px; font-size: 29px; font-weight: 600; color: var(--muted); text-align: center; }
+  .sub b { color: var(--text); }
+  .url {
+    margin-top: auto; font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 700;
+    letter-spacing: .08em; color: var(--gold); text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="tagline">Built on <span class="p">Purpose.</span> Driven by <span class="i">Impact.</span></div>
+    <img class="logo" src="logo-transparent.png" alt="">
+    <h1>Girls Basketball <span class="gold">Training</span></h1>
+    <div class="pill">For Middle &amp; High School Girls</div>
+    <div class="sub">Group training in Pensacola, FL · <b>First week $35 trial</b></div>
+    <div class="url">coachjoceb.com</div>
+  </div>
+</body>
+</html>
