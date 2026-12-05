@@ -230,7 +230,7 @@ footer p { color: var(--muted); font-size: 13px; }
 
 section[id] { scroll-margin-top: 88px; }
 </style>
-<!-- build 2026-12-05-training-session-picker -->
+<!-- build 2026-12-05-session-plan-filter -->
 </head>
 <body>
 
@@ -424,14 +424,14 @@ section[id] { scroll-margin-top: 88px; }
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which session? *</label>
         <select name="session" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
             <option value="" disabled selected>Choose a session</option>
-            <option value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
-            <option value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
-            <option value="Private Training - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Private Training - Saturday, December 12, 8:30 AM to 9:30 AM</option>
-            <option value="Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM [2026-12-12 09:30-10:30]">Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM</option>
-            <option value="Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM [2026-12-13 13:00-13:45]">Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM</option>
-            <option value="Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM [2026-12-13 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM</option>
+            <option data-kind="group" value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
+            <option data-kind="group" value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
+            <option data-kind="private" value="Private Training - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Private Training - Saturday, December 12, 8:30 AM to 9:30 AM</option>
+            <option data-kind="group" value="Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM [2026-12-12 09:30-10:30]">Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM</option>
+            <option data-kind="group" value="Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM [2026-12-13 13:00-13:45]">Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM</option>
+            <option data-kind="group" value="Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM [2026-12-13 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM</option>
         </select>
-        <p style="margin-top: 8px; font-size: 13px; color: var(--muted);">Pick the first session your athlete will attend.</p>
+        <p id="sessionHint" style="margin-top: 8px; font-size: 13px; color: var(--muted);">Pick the first session your athlete will attend.</p>
       </div>
       <button type="submit" class="btn btn-primary" id="trainingSubmitBtn" style="width: 100%; font-size: 17px; padding: 16px;">Continue to Payment</button>
       <p id="trainingFormMsg" style="margin-top: 14px; font-size: 14px; text-align: center; display: none;"></p>
@@ -440,12 +440,38 @@ section[id] { scroll-margin-top: 88px; }
   </div>
 </section>
 <script>
+var groupPlans = ['trial-week-35', 'weekly-unlimited-70', 'monthly-unlimited-240'];
+var privatePlans = ['private-session-95', 'private-monthly-4-240', 'private-monthly-8-480'];
+function updateSessionOptions() {
+  var planSelect = document.querySelector('#trainingSignupForm select[name="plan"]');
+  var sessionSelect = document.querySelector('#trainingSignupForm select[name="session"]');
+  var hint = document.getElementById('sessionHint');
+  if (!planSelect || !sessionSelect) return;
+  var kind = privatePlans.indexOf(planSelect.value) !== -1 ? 'private' : 'group';
+  var selected = sessionSelect.options[sessionSelect.selectedIndex];
+  for (var i = 0; i < sessionSelect.options.length; i++) {
+    var opt = sessionSelect.options[i];
+    if (!opt.getAttribute('data-kind')) continue;
+    opt.hidden = opt.getAttribute('data-kind') !== kind;
+  }
+  if (selected && selected.hidden) { sessionSelect.value = ''; }
+  if (hint) {
+    hint.textContent = kind === 'private'
+      ? 'Private sessions are scheduled around the weekly training calendar. This week: Saturday, December 12, 8:30 AM to 9:30 AM.'
+      : 'Pick the first session your athlete will attend.';
+  }
+}
 document.addEventListener('click', function(e) {
   var link = e.target.closest('[data-plan]');
   if (!link) return;
   var planSelect = document.querySelector('#trainingSignupForm select[name="plan"]');
-  if (planSelect) planSelect.value = link.getAttribute('data-plan');
+  if (planSelect) {
+    planSelect.value = link.getAttribute('data-plan');
+    updateSessionOptions();
+  }
 });
+document.querySelector('#trainingSignupForm select[name="plan"]').addEventListener('change', updateSessionOptions);
+updateSessionOptions();
 document.getElementById('trainingSignupForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   var btn = document.getElementById('trainingSubmitBtn');
@@ -453,6 +479,17 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
   btn.disabled = true;
   btn.textContent = 'Sending...';
   var fd = new FormData(this);
+  var sessionSelect = document.querySelector('#trainingSignupForm select[name="session"]');
+  var chosenSession = sessionSelect.options[sessionSelect.selectedIndex];
+  var planKind = privatePlans.indexOf(fd.get('plan')) !== -1 ? 'private' : 'group';
+  if (!chosenSession || !chosenSession.getAttribute('data-kind') || chosenSession.getAttribute('data-kind') !== planKind) {
+    btn.disabled = false;
+    btn.textContent = 'Continue to Payment';
+    msg.style.display = 'block';
+    msg.style.color = '#e5484d';
+    msg.textContent = 'Please pick a session that matches your plan: group sessions for Trial, Weekly, and Monthly plans, or the Private Training session for private plans.';
+    return;
+  }
   var data = {
     parentName: fd.get('parentName'),
     email: fd.get('email'),
