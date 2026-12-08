@@ -332,7 +332,7 @@ section[id] { scroll-margin-top: 88px; }
         </div>
         <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px;">
           <p style="font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; font-size: 18px; margin-bottom: 12px; color: var(--orange);">Saturday, December 12</p>
-          <p style="font-size: 16px; margin-bottom: 8px;"><strong>Private Training</strong><br>8:30 AM to 9:30 AM</p>
+          <p style="font-size: 16px; margin-bottom: 8px;"><strong>Fundamentals</strong><br>8:30 AM to 9:30 AM</p>
           <p style="font-size: 16px;"><strong>Intermediate/Advanced Group</strong><br>9:30 AM to 10:30 AM</p>
         </div>
         <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px;">
@@ -458,7 +458,8 @@ section[id] { scroll-margin-top: 88px; }
             <option value="" disabled selected>Choose a session</option>
             <option data-kind="group" value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
             <option data-kind="group" value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
-            <option data-kind="private" value="Private Training - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Private Training - Saturday, December 12, 8:30 AM to 9:30 AM</option>
+            <option data-kind="group" value="Fundamentals - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Fundamentals - Saturday, December 12, 8:30 AM to 9:30 AM</option>
+            <option data-kind="private" value="Private Training - 1-on-1 (time scheduled with Coach J)">Private Training - 1-on-1 (time scheduled with Coach J)</option>
             <option data-kind="group" value="Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM [2026-12-12 09:30-10:30]">Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM</option>
             <option data-kind="group" value="Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM [2026-12-13 13:00-13:45]">Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM</option>
             <option data-kind="group" value="Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM [2026-12-13 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM</option>
@@ -481,19 +482,15 @@ function updateSessionOptions() {
   if (!planSelect || !sessionSelect) return;
   var kind = privatePlans.indexOf(planSelect.value) !== -1 ? 'private' : 'group';
   var selected = sessionSelect.options[sessionSelect.selectedIndex];
-  var privateOpt = null;
   for (var i = 0; i < sessionSelect.options.length; i++) {
     var opt = sessionSelect.options[i];
     if (!opt.getAttribute('data-kind')) continue;
-    if (opt.getAttribute('data-kind') === 'private') { privateOpt = opt; }
     opt.hidden = opt.getAttribute('data-kind') !== kind;
   }
   if (selected && selected.hidden) { sessionSelect.value = ''; }
   if (hint) {
-    if (kind === 'private' && privateOpt && privateOpt.disabled) {
-      hint.textContent = 'Private Training on Saturday, December 12 is fully booked.';
-    } else if (kind === 'private') {
-      hint.textContent = 'Private sessions are scheduled around the weekly training calendar. This week: Saturday, December 12, 8:30 AM to 9:30 AM.';
+    if (kind === 'private') {
+      hint.textContent = 'Private sessions are 1-on-1 and scheduled with Coach J after signup.';
     } else {
       hint.textContent = 'Pick the first session your athlete will attend.';
     }
@@ -525,7 +522,7 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
     btn.textContent = 'Continue to Payment';
     msg.style.display = 'block';
     msg.style.color = '#e5484d';
-    msg.textContent = 'Please pick a session that matches your plan: group sessions for Trial, Weekly, and Monthly plans, or the Private Training session for private plans.';
+    msg.textContent = 'Please pick a session that matches your plan: group sessions for Trial, Weekly, and Monthly plans, or the Private Training option for private plans.';
     return;
   }
   var data = {
@@ -636,7 +633,7 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
             <option value="" disabled selected>Choose a session</option>
             <option value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
             <option value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
-            <option value="Private Training - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Private Training - Saturday, December 12, 8:30 AM to 9:30 AM</option>
+            <option value="Fundamentals - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Fundamentals - Saturday, December 12, 8:30 AM to 9:30 AM</option>
             <option value="Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM [2026-12-12 09:30-10:30]">Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM</option>
             <option value="Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM [2026-12-13 13:00-13:45]">Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM</option>
             <option value="Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM [2026-12-13 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM</option>
