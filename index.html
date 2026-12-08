@@ -292,7 +292,7 @@ section[id] { scroll-margin-top: 88px; }
       <a href="#get-started" class="btn btn-primary">Start Half-Off Trial</a>
       <a href="#pricing" class="btn btn-secondary">See Pricing</a>
     </div>
-    <p style="margin-top: 18px; font-size: 16px; color: var(--muted);">First week trial half off: group sessions $35 or a private session $47.50.</p>
+    <p style="margin-top: 18px; font-size: 16px; color: var(--muted);">First week trial half off: group sessions $35.</p>
 
   </div>
 </div>
@@ -403,11 +403,9 @@ section[id] { scroll-margin-top: 88px; }
         <ul>
           <li>Private monthly: $240/month for 4 sessions</li>
           <li>Private monthly: $480/month for 8 sessions</li>
-          <li>First private session trial: $47.50 (half off, one per athlete)</li>
-          <li>Scheduled around the weekly training calendar</li>
+          <li>By request only: pick your preferred day and best time</li>
           <li>Waiver required before the first session</li>
         </ul>
-        <a href="#get-started" data-plan="private-trial-4750" class="btn btn-secondary" style="margin-left:0;">Try One Private Session - $47.50</a>
         <a href="#get-started" data-plan="private-session-95" class="btn btn-secondary" style="margin-left:0; margin-top: 8px;">Start Private Training</a>
       </div>
 
@@ -418,7 +416,7 @@ section[id] { scroll-margin-top: 88px; }
 <section id="get-started" style="padding: 48px 0; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
   <div class="container" style="max-width: 640px;">
     <h2 class="section-title" style="text-align: center;">Start With a Half-Off Trial</h2>
-    <p class="section-sub" style="margin-bottom: 32px; text-align: center;">New athletes get their first week half off: group sessions $35 for the week, or one private session for $47.50. Complete the form, then you will go straight to secure payment. After payment, you will be sent to the waiver.</p>
+    <p class="section-sub" style="margin-bottom: 32px; text-align: center;">New athletes get their first week half off: group sessions $35 for the week. Complete the form, then group plans go straight to secure payment and on to the waiver. Private sessions are by request: pick your preferred day and best time, and Coach J will confirm and send your payment link.</p>
     <form id="trainingSignupForm" method="post" action="https://formsubmit.co/admin@legacylabinc.org" style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 32px 28px; text-align: left;">
       <div style="margin-bottom: 18px;">
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Parent / Guardian Name *</label>
@@ -446,54 +444,80 @@ section[id] { scroll-margin-top: 88px; }
             <option value="trial-week-35" selected>First Week Trial - $35</option>
             <option value="weekly-unlimited-70">Weekly Unlimited - $70/week</option>
             <option value="monthly-unlimited-240">Monthly Unlimited - $240/month</option>
-            <option value="private-trial-4750">Private Trial Session - $47.50 (one-time)</option>
             <option value="private-session-95">Private 1-on-1 Session - $95/session</option>
             <option value="private-monthly-4-240">Private Monthly - $240/month for 4 sessions</option>
             <option value="private-monthly-8-480">Private Monthly - $480/month for 8 sessions</option>
         </select>
       </div>
-      <div style="margin-bottom: 24px;">
+      <div id="sessionFieldWrap" style="margin-bottom: 24px;">
         <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Which session? *</label>
         <select name="session" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
             <option value="" disabled selected>Choose a session</option>
             <option data-kind="group" value="Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM [2026-12-11 16:00-16:45]">Fundamentals - Friday, December 11, 4:00 PM to 4:45 PM</option>
             <option data-kind="group" value="Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM [2026-12-11 16:45-18:00]">Intermediate/Advanced Group - Friday, December 11, 4:45 PM to 6:00 PM</option>
             <option data-kind="group" value="Fundamentals - Saturday, December 12, 8:30 AM to 9:30 AM [2026-12-12 08:30-09:30]">Fundamentals - Saturday, December 12, 8:30 AM to 9:30 AM</option>
-            <option data-kind="private" value="Private Training - 1-on-1 (time scheduled with Coach J)">Private Training - 1-on-1 (time scheduled with Coach J)</option>
             <option data-kind="group" value="Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM [2026-12-12 09:30-10:30]">Intermediate/Advanced Group - Saturday, December 12, 9:30 AM to 10:30 AM</option>
             <option data-kind="group" value="Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM [2026-12-13 13:00-13:45]">Fundamentals - Sunday, December 13, 1:00 PM to 1:45 PM</option>
             <option data-kind="group" value="Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM [2026-12-13 14:00-15:00]">Intermediate/Advanced Group - Sunday, December 13, 2:00 PM to 3:00 PM</option>
         </select>
         <p id="sessionHint" style="margin-top: 8px; font-size: 13px; color: var(--muted);">Pick the first session your athlete will attend.</p>
       </div>
+      <div id="privateRequestFields" style="margin-bottom: 24px; display: none;">
+        <div style="margin-bottom: 18px;">
+          <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Preferred day of the week *</label>
+          <select name="preferredDay" id="preferredDay" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
+            <option value="" disabled selected>Choose a day</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+            <option value="Sunday">Sunday</option>
+          </select>
+        </div>
+        <div>
+          <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;">Best time *</label>
+          <input type="time" name="preferredTime" id="preferredTime" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;">
+        </div>
+        <p style="margin-top: 8px; font-size: 13px; color: var(--muted);">Private sessions are by request. Coach J will confirm your day and time, then send the payment link.</p>
+      </div>
       <button type="submit" class="btn btn-primary" id="trainingSubmitBtn" style="width: 100%; font-size: 17px; padding: 16px;">Continue to Payment</button>
       <p id="trainingFormMsg" style="margin-top: 14px; font-size: 14px; text-align: center; display: none;"></p>
     </form>
-    <p style="margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center;">One trial week per athlete. One private trial session per athlete. You will complete payment right after this form, then finish the waiver.</p>
+    <p style="margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center;">One trial week per athlete. Group plans complete payment right after this form, then finish the waiver. Private plans are by request: Coach J confirms your time, then sends the payment link.</p>
   </div>
 </section>
 <script>
 var groupPlans = ['trial-week-35', 'weekly-unlimited-70', 'monthly-unlimited-240'];
-var privatePlans = ['private-trial-4750', 'private-session-95', 'private-monthly-4-240', 'private-monthly-8-480'];
+var privatePlans = ['private-session-95', 'private-monthly-4-240', 'private-monthly-8-480'];
 function updateSessionOptions() {
   var planSelect = document.querySelector('#trainingSignupForm select[name="plan"]');
   var sessionSelect = document.querySelector('#trainingSignupForm select[name="session"]');
   var hint = document.getElementById('sessionHint');
+  var sessionWrap = document.getElementById('sessionFieldWrap');
+  var privateFields = document.getElementById('privateRequestFields');
+  var daySelect = document.getElementById('preferredDay');
+  var timeInput = document.getElementById('preferredTime');
+  var submitBtn = document.getElementById('trainingSubmitBtn');
   if (!planSelect || !sessionSelect) return;
-  var kind = privatePlans.indexOf(planSelect.value) !== -1 ? 'private' : 'group';
+  var isPrivate = privatePlans.indexOf(planSelect.value) !== -1;
+  if (sessionWrap) sessionWrap.style.display = isPrivate ? 'none' : '';
+  if (privateFields) privateFields.style.display = isPrivate ? '' : 'none';
+  if (submitBtn) submitBtn.textContent = isPrivate ? 'Send Request' : 'Continue to Payment';
+  sessionSelect.required = !isPrivate;
+  if (daySelect) daySelect.required = isPrivate;
+  if (timeInput) timeInput.required = isPrivate;
   var selected = sessionSelect.options[sessionSelect.selectedIndex];
   for (var i = 0; i < sessionSelect.options.length; i++) {
     var opt = sessionSelect.options[i];
     if (!opt.getAttribute('data-kind')) continue;
-    opt.hidden = opt.getAttribute('data-kind') !== kind;
+    opt.hidden = opt.getAttribute('data-kind') !== (isPrivate ? 'private' : 'group');
   }
   if (selected && selected.hidden) { sessionSelect.value = ''; }
+  if (isPrivate) { sessionSelect.value = ''; }
   if (hint) {
-    if (kind === 'private') {
-      hint.textContent = 'Private sessions are 1-on-1 and scheduled with Coach J after signup.';
-    } else {
-      hint.textContent = 'Pick the first session your athlete will attend.';
-    }
+    hint.textContent = 'Pick the first session your athlete will attend.';
   }
 }
 document.addEventListener('click', function(e) {
@@ -514,17 +538,34 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
   btn.disabled = true;
   btn.textContent = 'Sending...';
   var fd = new FormData(this);
+  var isPrivate = privatePlans.indexOf(fd.get('plan')) !== -1;
   var sessionSelect = document.querySelector('#trainingSignupForm select[name="session"]');
   var chosenSession = sessionSelect.options[sessionSelect.selectedIndex];
-  var planKind = privatePlans.indexOf(fd.get('plan')) !== -1 ? 'private' : 'group';
-  if (!chosenSession || !chosenSession.getAttribute('data-kind') || chosenSession.getAttribute('data-kind') !== planKind) {
+  if (isPrivate) {
+    if (!fd.get('preferredDay') || !fd.get('preferredTime')) {
+      btn.disabled = false;
+      btn.textContent = 'Send Request';
+      msg.style.display = 'block';
+      msg.style.color = '#e5484d';
+      msg.textContent = 'Please pick your preferred day of the week and best time.';
+      return;
+    }
+  } else if (!chosenSession || !chosenSession.getAttribute('data-kind') || chosenSession.getAttribute('data-kind') !== 'group') {
     btn.disabled = false;
     btn.textContent = 'Continue to Payment';
     msg.style.display = 'block';
     msg.style.color = '#e5484d';
-    msg.textContent = 'Please pick a session that matches your plan: group sessions for Trial, Weekly, and Monthly plans, or the Private Training option for private plans.';
+    msg.textContent = 'Please pick a group session for your plan.';
     return;
   }
+  var paymentLinks = {
+    'trial-week-35': 'https://buy.stripe.com/14A4gzaqdf9l3F86BI3sI0b',
+    'weekly-unlimited-70': 'https://buy.stripe.com/bJe8wP8i54uH8Zs9NU3sI0c',
+    'monthly-unlimited-240': 'https://buy.stripe.com/fZu4gzeGt4uH8Zsd063sI01',
+    'private-session-95': 'https://buy.stripe.com/14A8wP8i5f9l5Ng5xE3sI0d',
+    'private-monthly-4-240': 'https://buy.stripe.com/eVq6oH41PbX91x01ho3sI0e',
+    'private-monthly-8-480': 'https://buy.stripe.com/7sY28rbuhbX9cbE9NU3sI0f'
+  };
   var data = {
     parentName: fd.get('parentName'),
     email: fd.get('email'),
@@ -532,13 +573,19 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
     athleteName: fd.get('athleteName'),
     grade: fd.get('grade') || '',
     plan: fd.get('plan'),
-    session: fd.get('session'),
+    session: fd.get('session') || '',
     formType: 'training-signup',
     submittedAt: new Date().toISOString()
   };
+  if (isPrivate) {
+    data.session = 'Private Training - by request';
+    data.preferredDay = fd.get('preferredDay');
+    data.preferredTime = fd.get('preferredTime');
+    data.paymentLink = paymentLinks[data.plan] || '';
+  }
   try {
     data._cc = 'coachjoceb@gmail.com';
-    data._subject = 'New Training Signup - ' + data.athleteName;
+    data._subject = isPrivate ? 'Private Training Request - ' + data.athleteName + ' - approval needed' : 'New Training Signup - ' + data.athleteName;
     var res = await fetch('https://formsubmit.co/ajax/admin@legacylabinc.org', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -547,21 +594,22 @@ document.getElementById('trainingSignupForm').addEventListener('submit', async f
     if (!res.ok) throw new Error('send failed');
   } catch (err) {
     btn.disabled = false;
-    btn.textContent = 'Continue to Payment';
+    btn.textContent = isPrivate ? 'Send Request' : 'Continue to Payment';
     msg.style.display = 'block';
     msg.style.color = '#e5484d';
     msg.textContent = 'Something went wrong. Please try again, or contact Coach J at admin@legacylabinc.org and we will get you booked.';
     return;
   }
-  var paymentLinks = {
-    'trial-week-35': 'https://buy.stripe.com/14A4gzaqdf9l3F86BI3sI0b',
-    'private-trial-4750': 'https://buy.stripe.com/8x214nfKx8KX2B40dk3sI0g',
-    'weekly-unlimited-70': 'https://buy.stripe.com/bJe8wP8i54uH8Zs9NU3sI0c',
-    'monthly-unlimited-240': 'https://buy.stripe.com/fZu4gzeGt4uH8Zsd063sI01',
-    'private-session-95': 'https://buy.stripe.com/14A8wP8i5f9l5Ng5xE3sI0d',
-    'private-monthly-4-240': 'https://buy.stripe.com/eVq6oH41PbX91x01ho3sI0e',
-    'private-monthly-8-480': 'https://buy.stripe.com/7sY28rbuhbX9cbE9NU3sI0f'
-  };
+  if (isPrivate) {
+    btn.disabled = false;
+    btn.textContent = 'Send Request';
+    msg.style.display = 'block';
+    msg.style.color = '#2f9e44';
+    msg.textContent = 'Request sent! Coach J will confirm your day and time, then send your payment link.';
+    document.getElementById('trainingSignupForm').reset();
+    updateSessionOptions();
+    return;
+  }
   var paymentUrl = paymentLinks[data.plan];
   if (!paymentUrl) {
     btn.disabled = false;
